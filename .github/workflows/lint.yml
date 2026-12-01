@@ -1,0 +1,16 @@
+# What is the goal of yoyr workflow
+# Goal: Whenever spmeone changer the python code,
+# the linter will check if the syntax, format, indentation (Linting) is correct or not
+name: Auto Linter
+
+on:
+  push:
+    paths: "*.py"
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    #this step will automatically clone of the current branch into the runner
+    steps:
+      - name: Checkout/Clone the code
+        uses: actions/checkout@v7
